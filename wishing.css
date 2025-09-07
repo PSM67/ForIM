@@ -1,0 +1,145 @@
+body {
+      font-family: "Itim", cursive;
+      background: #ffe4ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+      margin: 0;
+    }
+
+    .input {
+      position: absolute;
+      background: #fff;
+      padding: 70px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+      animation: fadeIn 1s ease;
+    }
+
+    .input h2 {
+      color: #ba68c8;
+      margin-bottom: 20px;
+      margin-left: -10px;
+      font-size: 26px;
+      margin-top: -20px;
+    }
+
+    .fill input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ba68c8;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+      margin-left: -18px;
+    }
+
+    .fill input:focus {
+      border-color: #7b1fa2;
+      box-shadow: 0 0 10px rgba(123,31,162,0.4);
+    }
+
+    .fill button {
+      width: 100%;
+      padding: 12px;
+      background: #ba68c8;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .fill button:hover {
+      background: #7b1fa2;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(123,31,162,0.4);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .sound {
+      position: absolute;
+      cursor: pointer;
+      background-color: #fff;
+      border-radius: 30px;
+      width: 400px;
+      height: 350px;
+      bottom: -250px;
+      opacity: 0;
+    }
+
+    .play_sound {
+        width: 400px;
+        position: absolute;
+        animation: float 1.9s ease-in-out infinite alternate;
+        background: none;
+        border: none;
+        font-size: 3em;
+        align-items: center;
+        justify-content: center;
+        text-align: bottom;
+        margin-top: 280px;
+        margin-left: 10px;
+    }
+    .im{
+        position: absolute;
+        width: 250px;
+        height: auto;
+        margin-left: 75px;
+        margin-top: 20px;
+        border-radius: 20px;
+        border: 5px solid #dea3e9;
+    }
+
+    .sound.show {
+      opacity: 1;
+      transition: opacity 1.5s ease-in-out 1.5s;
+    }
+
+    .last{
+        position: absolute;
+      text-decoration: none;
+      width: 300px;
+      padding: 12px 15px;
+      border: 2px solid #ba68c8;
+      background-color: #ba68c8;;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+      margin-left: 55px;
+      font-size: 1.2em;
+      color: #fff;
+      margin-top: 350px;
+    }
+
+    .last a{
+      text-decoration: none;
+      width: 100%;
+      padding: 12px;
+      background: #ba68c8;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+
+    .last:hover {
+        background: #ba68c8;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px #9549a2;
+    }

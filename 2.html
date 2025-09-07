@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY IM's DAY</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>   
+     <p>
+        <h1>เย่ะ วันเกิดแย้ววว 🎂</h1>
+        <h2>หนายยยยย เป่าเค้กเร้ววววว 🎉</h2>
+    </p><br>
+    <div class="cake" id="cake">
+        <img src="cake.png" width="700px" height="700px" class="cakeimg">
+        <img src="candle.off(1).png" class="candle candle1">
+        <img src="candle.off(2).png" class="candle candle2">
+        <img src="fire.png" width="300px" height="auto"class="fire fire1">
+        <img src="fire.png" width="300px" height="auto"class="fire fire2">
+    </div><br>
+    <button class="blow" onclick="blowCandles()">"เป่าตรงนี้ๆๆๆ"</button>
+    <button class="letter" id="letter"><a href="letter.html">✉</a></button>
+</body>
+
+  <script>
+     function blowCandles() {
+      const fires = document.querySelectorAll('.fire');
+      fires.forEach(fire => {
+        fire.style.transition = "opacity 2.0s ease";
+        fire.style.opacity = 0;
+        setTimeout(() => {
+          fire.style.display = "none";
+        }, 2000);
+      });
+      
+      const text = document.querySelectorAll('.blow');
+        text.forEach(blow => {
+            blow.innerText = "เอ๊ะ ตรงนี้มีอะรัยงะ";
+        });
+        document.getElementById("letter").style.display = "inline-block";
+    }
+
+  </script>
+
+</html>

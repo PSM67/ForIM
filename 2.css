@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffe6f0, #e6f7ff);
+      font-family: "Itim", cursive;
+    }
+
+    .cake {
+      margin-right: -50px;
+      position: relative;
+      display: inline-block;
+      margin-top: -200px;
+      animation: float 1.5s ease-in-out infinite alternate;
+      margin-right: 70px;
+    }
+
+    .cakeimg {
+      max-width: 150%;
+      height: auto;
+    }
+
+    .candle1, .candle2, .fire1, .fire2 {
+      position: absolute;
+      width: 200px;
+      height: auto;
+    }
+    .candle2{
+        width: 250px;
+    }
+
+    .fire {
+        transition: opacity 2.0s ease; /* เวลาเลือนหาย */
+    }
+
+
+    /* จัดเรียงเทียนให้อยู่บนหน้าเค้ก */
+    .candle1 { top: 210px; left: 220px; }
+    .candle2 { top: 210px;  left: 280px; }
+    .fire1 { top: 210px; left: 219px; }
+    .fire2 { top: 215px; left: 306px; }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-12px); }
+    }
+
+    h1 {
+      color: #ff6699;
+      font-size: 2.5em;
+      margin-top: 50px;
+      margin-left: -50px;
+    }
+
+    h2 {
+      color: #3399cc;
+      font-size: 1.8em;
+      margin-left: -50px;
+    }
+    .blow{
+        animation: float 1.9s ease-in-out infinite alternate;
+        background: none;
+        border: none;
+        font-size: 1.2em;
+        align-items: center;
+        justify-content: center;
+        margin-right: 50px;
+        margin-top: -200px;
+    }
+
+     #letter {
+      display: none;
+    }
+
+    /* ทำให้ปุ่มเป็นตัวหนังสือลอยๆ */
+    #letter a {
+      text-decoration: none;
+      color: rgb(214, 30, 30);
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .letter {
+       width: 100px;
+       animation: float 1s ease-in-out infinite alternate;
+       height: 60px;
+        background: linear-gradient(145deg, #fff 0%, #f8e9e9 100%); /* สีพื้นหลังคล้ายกระดาษ */
+        border: 2px solid #d4a373;     /* กรอบสีน้ำตาลอ่อน */
+        border-radius: 8px;            /* มุมโค้งนิดๆ */
+        padding: 20px 40px;            /* ขยายขนาด */
+        font-size: 20px;
+        font-family: "Itim", cursive;
+        color: #5a3e2b;                /* สีน้ำตาลเข้มเหมือนหมึก */
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* เงา */
+        position: relative;
+        transition: transform 0.2s;
+    }

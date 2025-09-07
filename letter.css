@@ -1,0 +1,239 @@
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); } /* ขยับขึ้น 10px */
+    }
+
+    /* keyframes สำหรับเงา */
+        @keyframes shadowPulse {
+        0%, 100% { transform: translateX(-50%) scale(1.2); opacity: 0.2; }
+        50% { transform: translateX(-50%) scale(0.9); opacity: 0.3; } /* ขยายเงาใหญ่ขึ้น */
+    }
+
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffe4ec;
+      font-family: "Itim", cursive;
+    }
+
+    .envelope {
+      width: 300px;
+      height: 200px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+      animation: float 3.5s ease-in-out infinite alternate;
+    }
+
+    /* ซองด้านใน */
+    .letter {
+      position: absolute;
+      z-index: 1;
+      width: 125%;
+      height: 125%;
+      background: rgb(255, 255, 255);
+      padding: 20px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s;
+      z-index: 0;
+      box-sizing: border-box;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      margin-left: -40px;
+      margin-top: -20px;
+      transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out;
+    }
+
+    /* Flaps 4 ด้าน */
+    .flap {
+      position: absolute;
+      transition: transform 1s;
+    }
+
+    /* ด้านบน */
+    .flap.top {
+      width: 0;
+      height: 0;
+      border-left: 200px solid transparent;
+      border-right: 200px solid transparent;
+      border-bottom: 130px solid #ffb6c1;
+      top: 0;
+      left: 0;
+      transform-origin: top;
+      margin-top: 100px;
+      margin-left: -52px;
+    }
+
+    /* ด้านล่าง */
+    .flap.bottom {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 201px solid transparent;
+        border-right: 201px solid transparent;
+        border-top: 130px solid #ee7385;
+        bottom: 0;
+        left: 0;
+        transform-origin: top;
+        margin-bottom: 99px;
+        margin-left: -51.5px;
+    }
+
+    /* ด้านซ้าย */
+    .flap.left {
+      width: 0;
+      height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-bottom: 200px solid #ffb6c1;
+      top: 0;
+      left: 0;
+      rotate: 90deg;
+      margin-left: -80px;
+      margin-top: 1px;
+
+    }
+
+    /* ด้านขวา */
+    .flap.right {
+        width: 0;
+        height: 0;
+        border-left: 130px solid transparent;
+        border-right: 130px solid transparent;
+        border-bottom: 200px solid #ffa2b0;
+        top: 0;
+        right: 0;
+        rotate: -90deg;
+        margin-right: -78px;
+        margin-top: 1px;
+    }
+    .flap.back{
+        width: 397.5px;
+        height: 240px;
+        background-color: #ee7385;
+        justify-content: center;
+        align-items: center;
+        margin-left: -50px;
+        margin-top: -29px;
+    }
+
+    .shadow{
+        width: 400px;
+        height: 50px;
+        background: #949393;
+        position: absolute;
+        bottom: 170px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+        border-radius: 50%;
+        opacity: 0.5;
+        position: absolute;
+        animation: shadowPulse 3.5s ease-in-out infinite alternate;
+    }
+
+
+    /* เปิดซอง */
+    .envelope.open .flap.bottom {
+      transform: rotateX(180deg);
+    }
+    .envelope.open .letter{
+      opacity: 1;
+      transform: translateY(-50px);
+      
+    }
+
+    .flap.bottom { z-index: 0; }
+    .flap.top { z-index: 3; }
+    .flap.left { z-index: 4; }
+    .flap.right { z-index: 5; }
+    .flap.back { z-index: 0; }
+
+    .sticker{
+        position: absolute;
+        bottom: 300;
+        left: 48%;
+        transform: translateX(-50%);
+        z-index: 6;
+        animation: float 3.5s ease-in-out infinite alternate;
+    }
+
+    .letter h2{
+        font-size: 1em;
+    }
+    .letter p{
+        font-size: 0.7em;
+        line-height: 1.4em;
+    }
+
+#text{
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff3b0; /* สีโน้ต */
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    opacity: 1;
+    font-size: 18px;
+    font-family: "Itim", cursive;
+    text-align: center;
+    z-index: 10;
+}
+
+.button {
+  width: 150px;
+  z-index: 7;
+  background: none;
+  border: none; 
+  opacity: 0; 
+  margin-top: 350px;
+  margin-left: 110px;
+  position: relative;
+}
+.button button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.envelope.open .button {
+  opacity: 1;
+  transition: opacity 1.5s ease-in-out 1.5s;
+}
+
+text.show {
+  display: block;
+  opacity: 1;
+  transition: opacity 1.5s ease-in-out 1.5s;
+}
+.next button{
+    background: none;
+    border: none; 
+    position: absolute;
+    bottom: -70px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #ff6f91;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background 0.3s, transform 0.3s;
+}

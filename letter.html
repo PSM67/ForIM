@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAPPY IM's DAY</title>
+  <link rel="stylesheet" href="letter.css">
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <div class="flap top"></div>
+    <div class="flap bottom"></div>
+    <div class="flap left"></div>
+    <div class="flap right"></div>
+    <div class="flap back"></div>
+        <div class="letter" >
+            <h2>💌 Happy Birthday Na idek💌</h2><br>
+            <p>อยากอ่านอ๊ะป่าววววว</p>
+            <p>ข้างล่างๆ</p>
+        </div>
+    <div class="button" ><button id="press">ตรงนี้ๆ</button></div>
+  </div>
+
+    <div class="text" id="text">16แย้วน้าาาาา พี่ขอให้เราประสบความสําเร็จทุกอย่างนะคะ ไม่เจ้บไม่ป่วยแล้วววววเดะมีเด้กหายไปพี่จะซึมเอา งืมๆๆ ขอให้ได้เกรดดีๆ เกรด4ทุกตัวไปเยยยยยย ขอให้มีแต่รอยยิ้มมมมไม่ร้องไห้ถึงร้องพี่ก็จะอยู่ข้างๆเองงง มีอะไรก็ระบายให้พี่ได้นะคะพี่จัอยู่กับเราเอง ขอบคุณคอยอยู่ข้างๆกันเสมอนะคะถึงแม้ว่าจะรู้จักกันจริงๆแค่2เดือน มันผ่านไปไวมากจริงๆ พี่อาจจะยังไม่รู้ทุกเรื่องเกี่ยวกับเราแต่พี่อยากรู้จักเรามากขึ้น แล้วก็อยากรู้จักเราไปเรื่อยๆนะะะ ขอให้ปีนี้เป็นปีที่16 ที่ดีที่สุดเพราะอยู่กับพี่นะคะ แบร่ๆๆヽ(♡‿♡)ノ🤪​</div>
+    <div class="shadow"></div>
+    <div class="sticker"><img src="heart.png" width="50px" height="auto" ></div><br>
+    <div class="next"><button>ปายกานต่อออออ⮕</button></div>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+         envelope.addEventListener("click", () => {
+        envelope.classList.toggle("open");
+    });
+    const pressBtn = document.getElementById("press");
+    const text = document.getElementById("text");
+
+        text.style.display = "none";
+
+        pressBtn.addEventListener("click", () => {
+            if (text.style.display === "none") {
+            text.style.display = "block";
+            } else {
+            text.style.display = "none";
+            }
+        });
+     const nextBtn = document.querySelector(".next button");
+         nextBtn.addEventListener("click", () => {
+        window.location.href = "wishing.html";
+        });
+
+  </script>
+</body>
+</html>

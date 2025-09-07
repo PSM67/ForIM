@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY IM's DAY</title>
+    <link rel="stylesheet" href="wishing.css">
+</head>
+<body>
+    <div class="input">
+        <h2>อย่าลืมอธิษฐานให้ตัวเองด้วยค่ะ อิอิ</h2>
+        <form class="fill">
+            <input type="text" name="wishing" placeholder="อยากพิมพ์อะไร พิมพ์ตรงนี้ได้เรยค่ะ" id="box1">
+            <button type="submit" id="already_press">อธิษฐานเส้ดแย้วกดได้เยย</button>
+        </form>
+    </div>
+    <div class="sound" id="sound">
+        <audio class="mp3" id="mp3" src="ForIM.mp3" preload="auto"></audio>
+        <img src="im.png" class="im">
+        <button class="play_sound" id="play_sound">▶</button><br>
+        <button class="last"><a href="birthday-fireworks.html">ฟังจบแล้วค่อยกดน้าาาา</a></button>
+    </div>
+</body>
+
+<script> 
+    const sound = document.getElementById("sound");
+
+    const form = document.querySelector(".fill");
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const wish = {
+        wishing: form.elements['wishing'].value,
+      };
+
+      // place link
+      fetch("https://script.google.com/macros/s/AKfycbxt6BxrEYtjT9Y4Yaegxnpe2NJSc03azOzt5kRWX1MtUoI-NIBrDVoCqJutI3bk1fVK/exec", {
+        method: "POST",
+        body: JSON.stringify(wish)
+      })
+      .then(res => res.text())
+      .then(txt => {
+        document.getElementById("already_press").innerText = txt;
+        form.reset();
+        sound.classList.add("show");
+      })
+      .catch(err => {
+        document.getElementById("already_press").innerText = "Error: " + err;
+      });
+    });
+
+    const mp3 = document.getElementById("mp3");
+    const playBtn = document.getElementById("play_sound");
+    
+    playBtn.addEventListener("click", () => {
+        if (mp3.paused) {
+            mp3.play();
+            playBtn.innerText = "⏸";
+        } else {
+            mp3.pause();
+            playBtn.innerText = "▶";
+        }
+    });
+</script>
+
+</html>
